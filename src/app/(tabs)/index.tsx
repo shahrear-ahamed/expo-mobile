@@ -1,4 +1,5 @@
 /** biome-ignore-all lint/style/noCommonJs: <for image require instead of import> */
+
 import { Image } from 'expo-image';
 import { Platform } from 'react-native';
 
