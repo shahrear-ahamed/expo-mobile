@@ -1,9 +1,9 @@
-import { asyncStorage } from "@/lib/asyncStorage";
-import { create } from "zustand";
-import { createJSONStorage, persist } from "zustand/middleware";
+import { asyncStorage } from '@/lib/asyncStorage';
+import { create } from 'zustand';
+import { createJSONStorage, persist } from 'zustand/middleware';
 
 interface UIState {
-  theme: "light" | "dark";
+  theme: 'light' | 'dark';
   toggleTheme: () => void;
   isSidebarOpen: boolean;
   setSidebar: (open: boolean) => void;
@@ -12,15 +12,14 @@ interface UIState {
 export const useUIStore = create<UIState>()(
   persist(
     (set, get) => ({
-      theme: "light",
-      toggleTheme: () =>
-        set({ theme: get().theme === "light" ? "dark" : "light" }),
+      theme: 'light',
+      toggleTheme: () => set({ theme: get().theme === 'light' ? 'dark' : 'light' }),
       isSidebarOpen: false,
       setSidebar: (open) => set({ isSidebarOpen: open }),
     }),
     {
-      name: "ui-storage",
+      name: 'ui-storage',
       storage: createJSONStorage(() => asyncStorage),
-    }
-  )
+    },
+  ),
 );

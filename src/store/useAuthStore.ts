@@ -1,6 +1,6 @@
-import { secureStorage } from "@/lib/secureStorage";
-import { create } from "zustand";
-import { createJSONStorage, persist } from "zustand/middleware";
+import { secureStorage } from '@/lib/secureStorage';
+import { create } from 'zustand';
+import { createJSONStorage, persist } from 'zustand/middleware';
 
 interface AuthState {
   token: string | null;
@@ -18,8 +18,8 @@ export const useAuthStore = create<AuthState>()(
       logout: () => set({ token: null, user: null }),
     }),
     {
-      name: "auth-storage",
+      name: 'auth-storage',
       storage: createJSONStorage(() => secureStorage),
-    }
-  )
+    },
+  ),
 );

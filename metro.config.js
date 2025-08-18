@@ -1,3 +1,4 @@
+/* eslint-disable prettier/prettier */
 // metro.config.js
 
 const { getDefaultConfig } = require("expo/metro-config");
