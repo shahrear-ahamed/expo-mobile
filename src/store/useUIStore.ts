@@ -1,6 +1,6 @@
-import { asyncStorage } from '@/lib/asyncStorage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
+import { asyncStorage } from '@/lib/asyncStorage';
 
 interface UIState {
   theme: 'light' | 'dark';

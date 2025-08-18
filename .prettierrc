@@ -1,6 +1,8 @@
 {
   "printWidth": 100,
   "tabWidth": 2,
-  "singleQuote": false,
-  "bracketSameLine": true
+  "singleQuote": true,
+  "bracketSameLine": true,
+  "trailingComma": "all",
+  "semi": true
 }

@@ -1,5 +1,5 @@
-import * as SecureStore from "expo-secure-store";
-import { StateStorage } from "zustand/middleware";
+import * as SecureStore from 'expo-secure-store';
+import { StateStorage } from 'zustand/middleware';
 
 export const secureStorage: StateStorage = {
   getItem: async (name: string) => {
