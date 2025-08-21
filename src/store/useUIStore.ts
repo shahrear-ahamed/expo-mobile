@@ -1,6 +1,7 @@
+// biome-ignore assist/source/organizeImports: <>
+import { mmkvStorage } from '@/lib/mmkvStorage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
-import { asyncStorage } from '@/lib/asyncStorage';
 
 interface UIState {
   theme: 'light' | 'dark';
@@ -19,7 +20,7 @@ export const useUIStore = create<UIState>()(
     }),
     {
       name: 'ui-storage',
-      storage: createJSONStorage(() => asyncStorage),
+      storage: createJSONStorage(() => mmkvStorage),
     },
   ),
 );

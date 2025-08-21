@@ -5,25 +5,49 @@ import { Platform } from 'react-native';
 import { HapticTab } from '@/components/HapticTab';
 import { IconSymbol } from '@/components/ui/IconSymbol';
 import TabBarBackground from '@/components/ui/TabBarBackground';
-import { Colors } from '@/constants/Colors';
-import { useColorScheme } from '@/hooks/useColorScheme';
+import { useUIStore } from '@/store';
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
+  const { theme } = useUIStore();
+
+  // Define theme-based colors
+  const colors = {
+    light: {
+      tint: '#0a7ea4',
+      background: '#ffffff',
+      tabBarBackground: '#f8f9fa',
+      inactive: '#687076',
+      border: '#e1e1e1',
+    },
+    dark: {
+      tint: '#4ade80', // green-400
+      background: '#111827', // gray-900
+      tabBarBackground: '#1f2937', // gray-800
+      inactive: '#9ca3af', // gray-400
+      border: '#374151', // gray-700
+    },
+  };
+
+  const currentColors = colors[theme];
 
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
+        tabBarActiveTintColor: currentColors.tint,
+        tabBarInactiveTintColor: currentColors.inactive,
         headerShown: false,
         tabBarButton: HapticTab,
         tabBarBackground: TabBarBackground,
         tabBarStyle: Platform.select({
           ios: {
-            // Use a transparent background on iOS to show the blur effect
             position: 'absolute',
+            backgroundColor: currentColors.tabBarBackground,
+            borderTopColor: currentColors.border,
           },
-          default: {},
+          default: {
+            backgroundColor: currentColors.tabBarBackground,
+            borderTopColor: currentColors.border,
+          },
         }),
       }}
     >

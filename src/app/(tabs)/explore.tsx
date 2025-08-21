@@ -6,18 +6,11 @@ export default function TabTwoScreen() {
   const { theme, toggleTheme } = useUIStore();
 
   return (
-    <View
-      className={`flex-1 justify-center items-center w-full h-full gap-5 ${
-        theme === 'dark' ? 'bg-gray-900' : 'bg-white'
-      }`}
-    >
+    <View className="flex-1 gap-5 justify-center items-center w-full h-full bg-white dark:bg-gray-900">
       <View className="mb-10">
-        <Text className={`text-xl ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
-          User: {user ?? 'Guest'}
-        </Text>
-        <Text className={`text-xl ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
-          Theme: {theme}
-        </Text>
+        <Text className="text-red-500 dark:text-green-600">Developed by Shahrear Ahamed</Text>
+        <Text className="text-xl text-gray-900 dark:text-green-500">User: {user ?? 'Guest'}</Text>
+        <Text className="text-xl text-gray-900 dark:text-green-500">Theme: {theme}</Text>
       </View>
 
       {token ? (
