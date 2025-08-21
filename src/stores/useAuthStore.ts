@@ -1,7 +1,6 @@
-// biome-ignore assist/source/organizeImports: <>
-import { secureStorage } from '@/lib/secureStorage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
+import { secureStorage } from '@/lib/secureStorage';
 
 interface AuthState {
   token: string | null;

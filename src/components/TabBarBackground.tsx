@@ -1,10 +1,8 @@
-// This is a shim for web and Android where the tab bar is generally opaque.
-
 import { BlurView } from 'expo-blur';
 import { StyleSheet } from 'react-native';
-import { useUIStore } from '@/store';
+import { useUIStore } from '@/stores';
 
-export default function TabBarBackground() {
+export function TabBarBackground() {
   const { theme } = useUIStore();
 
   return (

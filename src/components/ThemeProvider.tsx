@@ -1,6 +1,6 @@
 import { useColorScheme } from 'nativewind';
 import React, { useEffect } from 'react';
-import { useUIStore } from '@/store';
+import { useUIStore } from '@/stores';
 
 interface ThemeProviderProps {
   children: React.ReactNode;
@@ -14,5 +14,5 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
     setColorScheme(theme);
   }, [theme, setColorScheme]);
 
-  return <>{children}</>;
+  return children;
 };
