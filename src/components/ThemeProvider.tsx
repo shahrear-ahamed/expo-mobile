@@ -1,5 +1,5 @@
 import { useColorScheme } from 'nativewind';
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useUIStore } from '@/stores';
 
 interface ThemeProviderProps {
@@ -9,10 +9,19 @@ interface ThemeProviderProps {
 export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
   const { theme } = useUIStore();
   const { setColorScheme } = useColorScheme();
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    setColorScheme(theme);
-  }, [theme, setColorScheme]);
+    setMounted(true);
+  }, []);
 
-  return children;
+  useEffect(() => {
+    if (mounted) {
+      setColorScheme(theme);
+    }
+  }, [theme, setColorScheme, mounted]);
+
+  if (!mounted) return null;
+
+  return <>{children}</>;
 };
