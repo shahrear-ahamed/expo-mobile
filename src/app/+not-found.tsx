@@ -6,7 +6,7 @@ export default function NotFoundScreen() {
     <>
       <Stack.Screen options={{ title: 'Oops!', headerShown: false }} />
       <View className="flex-1 justify-center items-center p-5 bg-surface">
-        <Text className="text-3xl font-bold leading-8 text-center">
+        <Text className="text-3xl font-bold leading-8 text-center text-foreground">
           This screen does not exist.
         </Text>
         <Link href="/" asChild>

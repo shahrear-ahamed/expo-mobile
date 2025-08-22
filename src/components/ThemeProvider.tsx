@@ -1,27 +1,18 @@
-import { useColorScheme } from 'nativewind';
-import React, { useEffect, useState } from 'react';
+import { StatusBar } from 'expo-status-bar';
+import React from 'react';
+import { View } from 'react-native';
 import { useUIStore } from '@/stores';
+import { themes } from '../utils/color-theme';
 
-interface ThemeProviderProps {
-  children: React.ReactNode;
-}
-
-export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
+export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
   const { theme } = useUIStore();
-  const { setColorScheme } = useColorScheme();
-  const [mounted, setMounted] = useState(false);
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  useEffect(() => {
-    if (mounted) {
-      setColorScheme(theme);
-    }
-  }, [theme, setColorScheme, mounted]);
-
-  if (!mounted) return null;
-
-  return <>{children}</>;
+  return (
+    <>
+      <StatusBar style={theme === 'dark' ? 'light' : 'dark'} />
+      <View style={themes[theme]} className="flex-1 bg-surface">
+        {children}
+      </View>
+    </>
+  );
 };
