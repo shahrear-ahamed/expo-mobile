@@ -1,16 +1,16 @@
 {
   "expo": {
-    "name": "TrackZen",
-    "slug": "TrackZen",
+    "name": "expo-mobile",
+    "slug": "expo-mobile",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./src/assets/images/icon.png",
-    "scheme": "trackzen",
+    "scheme": "expo-mobile",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.anonymous.TrackZen"
+      "bundleIdentifier": "com.anonymous.expo-mobile"
     },
     "android": {
       "adaptiveIcon": {
@@ -18,7 +18,7 @@
         "backgroundColor": "#ffffff"
       },
       "edgeToEdgeEnabled": true,
-      "package": "com.anonymous.TrackZen"
+      "package": "com.anonymous.expo-mobile"
     },
     "web": {
       "bundler": "metro",
